@@ -1,0 +1,9 @@
+:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+body { margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px 16px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
+nav a.active { font-weight: 700; border-bottom: 3px solid currentColor; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 8px; top: 8px; }
