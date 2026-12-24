@@ -1,5 +1,6 @@
-import { NavLink, Route, Routes, useParams } from 'react-router';
+import { Route, Routes, useParams } from 'react-router';
 import { z } from 'zod';
+import { Header } from './components/Header';
 
 const DossierId = z.string().regex(/^[a-z0-9-]+$/);
 
@@ -13,13 +14,7 @@ export default function App() {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
-      <header>
-        <nav aria-label="Main">
-          <NavLink to="/">Justice Feed</NavLink>
-          <NavLink to="/streak">Man Dan FC</NavLink>
-          <NavLink to="/dossier/match-01">Dossier</NavLink>
-        </nav>
-      </header>
+      <Header />
       <main id="main">
         <Routes>
           <Route path="/" element={<h1>Justice Feed</h1>} />
