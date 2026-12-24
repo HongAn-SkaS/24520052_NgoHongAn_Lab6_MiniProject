@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { createApp } from './app.js';
 import { Petition } from './models/petition.js';
 import { Post } from './models/post.js';
+import { setServers } from 'node:dns/promises';
 
 const env = z
   .object({
@@ -33,6 +34,8 @@ const pusher = new Pusher({
   useTLS: true,
 });
 
+// Some local DNS resolvers fail on SRV lookups
+setServers(['8.8.8.8', '1.1.1.1']);
 await mongoose.connect(env.MONGODB_URI);
 await Petition.updateOne({ _id: 'justice' }, { $setOnInsert: { count: 0 } }, { upsert: true });
 
