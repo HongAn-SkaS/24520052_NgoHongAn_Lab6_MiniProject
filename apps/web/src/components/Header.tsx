@@ -30,10 +30,15 @@ export function Header() {
             {link.label}
           </NavLink>
         ))}
-        <button type="button" onClick={() => dialog.current?.showModal()}>About</button>
-        <button type="button" onClick={() => (user ? signOut(auth) : signIn().catch(() => {}))}>
-          {user ? 'Sign out' : 'Sign in'}
-        </button>
+        <button type="button" onClick={() => {
+  const action = user ? signOut(auth) : signIn();
+  action.catch((err: Error) => {
+    console.error(err);
+    alert(err.message);
+  });
+}}>
+  {user ? 'Sign out' : 'Sign in'}
+</button>
       </nav>
       <dialog ref={dialog} aria-labelledby="about-title">
         <h2 id="about-title">About S3T Pulse</h2>
