@@ -1,0 +1,12 @@
+# S3T Pulse
+
+> Civic evidence feed and Man Dan FC streak tracker.
+
+## Pages
+- /: evidence feed and petition
+- /reels: match videos
+- /streak: losing streak
+
+## Agent tools
+- get_petition_count (read only)
+- sign_petition (needs user consent)

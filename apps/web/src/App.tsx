@@ -1,6 +1,9 @@
 import { Route, Routes, useParams } from 'react-router';
 import { z } from 'zod';
 import { Header } from './components/Header';
+import { FeedPage } from './features/FeedPage';
+import { ReelsPage } from './features/ReelsPage';
+import { StreakPage } from './features/StreakPage';
 
 const DossierId = z.string().regex(/^[a-z0-9-]+$/);
 
@@ -17,8 +20,9 @@ export default function App() {
       <Header />
       <main id="main">
         <Routes>
-          <Route path="/" element={<h1>Justice Feed</h1>} />
-          <Route path="/streak" element={<h1>Man Dan FC Tracker</h1>} />
+          <Route path="/" element={<FeedPage />} />
+          <Route path="/reels" element={<ReelsPage />} />
+          <Route path="/streak" element={<StreakPage />} />
           <Route path="/dossier/:id" element={<Dossier />} />
           <Route path="*" element={<h1>Page not found</h1>} />
         </Routes>
